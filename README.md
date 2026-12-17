@@ -1,73 +1,44 @@
-# React + TypeScript + Vite
+# Omni-Web — Frontend do OmniMarket
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interface web do marketplace **OmniMarket**, projeto de TCC do curso Técnico em Desenvolvimento de Sistemas.
 
-Currently, two official plugins are available:
+## Recursos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Cadastro, login e recuperação de senha.
+- Catálogo, busca, páginas de produtos e lojas.
+- Carrinho, pagamento, páginas de sucesso e perfil de usuário.
+- Integração com a API por serviços HTTP.
 
-## React Compiler
+## Tecnologias
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React 19 · TypeScript · Vite 8 · Tailwind CSS 3 · TanStack Router · Zustand · ESLint.
 
-## Expanding the ESLint configuration
+## Estrutura
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- `src/Components/`: componentes de interface.
+- `src/Services/`: integração com a API.
+- `src/pages/` e `src/routes/`: telas e navegação.
+- `src/store/` e `src/context/`: estado da aplicação.
+- `src/types/`: tipos TypeScript.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Executar localmente
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Instale uma versão de Node.js compatível com Vite 8.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://github.com/Lschanhi/Omni-Web.git
+cd Omni-Web
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Configure `VITE_API_BASE_URL` para apontar a uma API de desenvolvimento autorizada antes de testar funcionalidades de cadastro, pedido ou pagamento. Nunca coloque chaves privadas em variáveis Vite: elas são disponibilizadas no frontend.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Outros comandos: `npm run build` e `npm run lint`.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Repositórios relacionados
+
+- [OmniMarket — solução integrada](https://github.com/Lschanhi/Omnimarket)
+- [Omni-Api — backend independente](https://github.com/Lschanhi/Omni-Api)
+
+O fluxo de deploy para Azure está configurado no GitHub Actions; alterações na branch `main` podem iniciar a publicação.
